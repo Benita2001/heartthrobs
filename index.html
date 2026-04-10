@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heartthrobs</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="header-row">
+          <button class="nav-back is-hidden" id="nav-back" type="button">Back</button>
+        </div>
+        <div class="progress-shell is-hidden" id="progress-shell" aria-hidden="true">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="screen" id="screen-welcome" aria-hidden="false">
+          <div class="screen-content">
+            <p class="screen-kicker">Heartthrobs</p>
+            <h1>Support for staying no contact.</h1>
+            <p class="screen-copy">
+              A screen-based mobile app experience for steadying the moment you
+              want to reach back out.
+            </p>
+            <div class="screen-actions">
+              <button class="button button-primary" data-next-screen="onboarding_last_contact" type="button">
+                Begin
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen is-hidden" id="screen-onboarding_last_contact" aria-hidden="true">
+          <div class="screen-content">
+            <p class="screen-kicker">Onboarding</p>
+            <h1>When was the last time you spoke to them?</h1>
+            <p class="screen-copy">Be honest. This helps us understand where you are right now.</p>
+            <div class="option-stack">
+              <button class="button button-selection" data-answer-key="lastContact" data-answer-value="today" data-next-screen="onboarding_hardest_part" type="button">
+                Today... I couldn't help it
+              </button>
+              <button class="button button-selection" data-answer-key="lastContact" data-answer-value="this_week" data-next-screen="onboarding_hardest_part" type="button">
+                Sometime this week
+              </button>
+              <button class="button button-selection" data-answer-key="lastContact" data-answer-value="over_a_week" data-next-screen="onboarding_hardest_part" type="button">
+                It's been a while
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen is-hidden" id="screen-onboarding_hardest_part" aria-hidden="true">
+          <div class="screen-content">
+            <p class="screen-kicker">Onboarding</p>
+            <h1>What's been the hardest part?</h1>
+            <p class="screen-copy">Choose the one that feels most true right now.</p>
+            <div class="option-stack">
+              <button class="button button-selection" data-answer-key="hardestPart" data-answer-value="missing_them" data-next-screen="onboarding_goal" type="button">
+                Wanting to text them
+              </button>
+              <button class="button button-selection" data-answer-key="hardestPart" data-answer-value="checking_social" data-next-screen="onboarding_goal" type="button">
+                Checking their social media
+              </button>
+              <button class="button button-selection" data-answer-key="hardestPart" data-answer-value="overthinking" data-next-screen="onboarding_goal" type="button">
+                Overthinking everything
+              </button>
+              <button class="button button-selection" data-answer-key="hardestPart" data-answer-value="feeling_lonely" data-next-screen="onboarding_goal" type="button">
+                Feeling lonely without them
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen is-hidden" id="screen-onboarding_goal" aria-hidden="true">
+          <div class="screen-content">
+            <p class="screen-kicker">Onboarding</p>
+            <h1>What do you actually want right now?</h1>
+            <p class="screen-copy">Pick the outcome you want support with.</p>
+            <div class="option-stack">
+              <button class="button button-selection" data-answer-key="mainGoal" data-answer-value="stop_relapsing" data-next-screen="insight" type="button">
+                Stop going back to them
+              </button>
+              <button class="button button-selection" data-answer-key="mainGoal" data-answer-value="regain_stability" data-next-screen="insight" type="button">
+                Feel emotionally stable again
+              </button>
+              <button class="button button-selection" data-answer-key="mainGoal" data-answer-value="move_forward" data-next-screen="insight" type="button">
+                Move on for real
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen is-hidden" id="screen-insight" aria-hidden="true">
+          <div class="screen-content">
+            <p class="screen-kicker">Insight</p>
+            <h1>Urges often peak fast and fade faster than they feel.</h1>
+            <p class="screen-copy">
+              Contact impulses can feel urgent, but urgency is not the same as
+              clarity. A short pause can change what happens next.
+            </p>
+            <div class="screen-actions">
+              <button class="button button-primary" data-next-screen="plan_result" type="button">
+                Continue
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen is-hidden" id="screen-plan_result" aria-hidden="true">
+          <div class="screen-content">
+            <p class="screen-kicker">Your plan</p>
+            <h1 id="plan-title">A steadier no-contact plan starts here.</h1>
+            <p class="screen-copy" id="plan-summary">
+              We’ll shape support around your answers and guide you into the main app.
+            </p>
+            <div class="support-panel">
+              <p class="support-label">What we'll focus on</p>
+              <ul class="plan-points" id="plan-points">
+                <li>Interrupting the urge before it turns into contact.</li>
+                <li>Creating more space between feeling and action.</li>
+                <li>Giving you a steadier way to get through the hard moments.</li>
+              </ul>
+            </div>
+            <div class="screen-actions">
+              <button class="button button-primary" data-next-screen="home" type="button">
+                Enter app
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen is-hidden" id="screen-home" aria-hidden="true">
+          <div class="screen-content">
+            <p class="screen-kicker">Home</p>
+            <h1>You don't actually want to text them.
+You just want this feeling to stop.</h1>
+            <p class="screen-copy">
+              The urge comes back. That doesn't mean you've failed.
+            </p>
+            <div class="support-panel">
+              <p class="support-label">Primary support action</p>
+              <p class="support-copy">
+                You're about to text them.
+              </p>
+              <p class="support-copy">
+                Don't.
+                Wait a minute.
+              </p>
+              <button class="button button-primary" data-next-screen="intervention" type="button">Stop me from texting them</button>
+            </div>
+            <div class="streak-module">
+              <p class="streak-month" id="streak-month">April 2026</p>
+              <div class="streak-calendar" id="streak-calendar" aria-label="No-contact streak calendar"></div>
+              <p class="streak-summary" id="streak-summary">No streak yet</p>
+              <div class="streak-actions">
+                <button class="streak-action" id="streak-start" type="button">Start no-contact streak</button>
+                <button class="streak-action is-hidden" id="streak-reset" type="button">Reset</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen is-hidden" id="screen-intervention" aria-hidden="true">
+          <div class="screen-content">
+            <p class="screen-kicker">Urge mode</p>
+            <h1 id="intervention-title">Don't text them. Just wait.</h1>
+            <p class="screen-copy" id="intervention-intro">
+              You're about to text them, aren't you?
+            </p>
+            <p class="screen-copy" id="intervention-copy">
+              I know it feels urgent.
+              It usually isn't.
+            </p>
+            <div class="countdown-value is-hidden" id="countdown-value">60</div>
+            <div class="option-stack" id="intervention-actions">
+              <button class="button button-primary" id="intervention-wait" type="button">
+                Wait 60 seconds
+              </button>
+              <button class="button button-selection intervention-secondary" id="intervention-reason" type="button">
+                I need a reason not to text them
+              </button>
+              <button class="button button-selection intervention-secondary" id="intervention-journal" type="button">
+                Journal instead
+              </button>
+            </div>
+            <div class="reason-panel is-hidden" id="intervention-reason-panel">
+              <p class="reason-text" id="intervention-reason-text"></p>
+              <div class="option-stack">
+                <button class="button button-primary" id="intervention-next-reason" type="button">
+                  Next reason
+                </button>
+                <button class="button button-selection intervention-secondary" id="intervention-reason-back" type="button">
+                  Go back
+                </button>
+                <button class="button button-selection intervention-secondary" id="intervention-reason-journal" type="button">
+                  Journal instead
+                </button>
+              </div>
+            </div>
+            <div class="option-stack is-hidden" id="intervention-complete-actions">
+              <button class="button button-primary" id="intervention-back" type="button">
+                Go back
+              </button>
+              <button class="button button-selection intervention-secondary" id="intervention-another-reason" type="button">
+                Show me another reason
+              </button>
+              <button class="button button-selection intervention-secondary" id="intervention-complete-journal" type="button">
+                Journal instead
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen is-hidden" id="screen-journal" aria-hidden="true">
+          <div class="screen-content">
+            <p class="screen-kicker">Journal</p>
+            <h1>Write it here instead.</h1>
+            <p class="screen-copy">
+              Say everything you want. Nothing leaves this screen.
+            </p>
+            <textarea
+              class="journal-input"
+              id="journal-draft"
+              rows="8"
+              placeholder="Write the message you will not send."
+            ></textarea>
+            <div class="screen-actions">
+              <button class="button button-primary" id="journal-save" type="button">
+                Save this
+              </button>
+              <button class="button button-selection" id="journal-back" type="button">
+                Go back
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
